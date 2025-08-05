@@ -1,7 +1,4 @@
-#include <SDL2/SDL_error.h>
-#include <SDL2/SDL_events.h>
-#include <SDL2/SDL_render.h>
-#include <SDL2/SDL_video.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -12,7 +9,6 @@ void scc(int code) {
     fprintf(stderr, "SDL Error: %s", SDL_GetError());
     exit(EXIT_FAILURE);
   }
-  printf("%d\n, aaaaa", code);
 }
 
 void *scp(void *ptr) {
@@ -30,14 +26,37 @@ int main(int argc, char *argv[]) {
 
   scc(SDL_Init(SDL_INIT_VIDEO));
 
+  // Initialize the window
   SDL_Window *window =
-      scp(SDL_CreateWindow("yaris", 0, 0, 800, 600, SDL_WINDOW_RESIZABLE));
+      scp(SDL_CreateWindow("yaris", 800, 800, 800, 600, SDL_WINDOW_RESIZABLE));
 
+  // Initialize the renderer
   SDL_Renderer *renderer =
       scp(SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED));
 
+  // Draw Color into the window
+  scc(SDL_SetRenderDrawColor(renderer, 100, 10, 10, 0));
+  scc(SDL_RenderClear(renderer));
+
+  // Present Refresh with last update
+  SDL_RenderPresent(renderer);
+
+  // loop for not quitting
+  bool quit = false;
+  while (!quit) {
+    // Initialize event with 0
+    SDL_Event event = {0};
+    // pull the next event from the stack and assign it to event;
+    while (SDL_PollEvent(&event)) {
+      switch (event.type) {
+      case SDL_QUIT: {
+        quit = true;
+      } break;
+      }
+    }
+  }
+
   SDL_Quit();
 
-  printf("text editor wohooo");
   return EXIT_SUCCESS;
 }

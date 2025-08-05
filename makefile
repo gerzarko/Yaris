@@ -7,5 +7,5 @@ Yaris: main.c
 	$(CC) $(CFLAGS) -o Yaris main.c $(LIBS)   
 
 clean:
-	rm -f *.o pipe
+	rm -f *.o Yaris
 
